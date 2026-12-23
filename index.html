@@ -1,3 +1,4 @@
+<script>
 async function loadNews() {
   try {
     const res = await fetch('./data/news.json', { cache: 'no-store' });
@@ -5,11 +6,13 @@ async function loadNews() {
     const data = await res.json();
 
     console.log('最終更新:', data.updatedAt);
-    // data.articles を使ってカードを描画する
-    renderNewsCards(data.articles);
+    if (typeof renderNewsCards === 'function') {
+      renderNewsCards(data.articles);
+    }
   } catch (err) {
     console.error(err);
   }
 }
 
 loadNews();
+</script>
