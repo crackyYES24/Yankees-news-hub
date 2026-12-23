@@ -1,0 +1,15 @@
+async function loadNews() {
+  try {
+    const res = await fetch('./data/news.json', { cache: 'no-store' });
+    if (!res.ok) throw new Error('news.json の読み込みに失敗しました');
+    const data = await res.json();
+
+    console.log('最終更新:', data.updatedAt);
+    // data.articles を使ってカードを描画する
+    renderNewsCards(data.articles);
+  } catch (err) {
+    console.error(err);
+  }
+}
+
+loadNews();
